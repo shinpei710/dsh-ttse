@@ -55,3 +55,11 @@ DSH 移植版把上游的多阶段判定、归因和归纳合并为一次模型�
 npm test
 npm pack --dry-run
 ```
+
+## 自动同步上游 TTSE
+
+[Sync upstream TTSE with Copilot](https://github.com/shinpei710/dsh-ttse/actions/workflows/ttse-upstream.yml) 每天约日本时间 06:17 运行，也可以在 GitHub Actions 手动运行。它比较 `upstream-ttse.rev` 和 openJiuwen `agent-core` 的 `develop`，只跟踪 TTSE 模块和 `ttse_rail.py`。
+
+源码有变化时，工作流使用仓库自带的令牌调用 Copilot CLI。Copilot 只能编辑插件源码和现有测试文件。工作流检查补丁，在无网络容器中运行语法检查、测试和打包检查，通过后将同步提交推送到默认分支。若没有需要移植的改动，只更新上游基准。失败的运行保留原基准，下一次可重试。
+
+手动运行时可选 **Test Copilot authentication without making changes**，单独验证 Copilot 访问权限。Copilot 用量计入仓库所有者的 Copilot 席位，账户须有可用的额度或计费设置。[GitHub Copilot CLI 的 Actions 计费说明](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions)
