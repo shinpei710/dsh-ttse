@@ -1,0 +1,14 @@
+{
+  "name": "dsh-ttse",
+  "version": "0.1.0",
+  "description": "Two-track self-evolution for DeepSeek Harness, adapted from openJiuwen TTSE",
+  "type": "module",
+  "main": "./index.js",
+  "license": "Apache-2.0",
+  "repository": "github:shinpei710/dsh-ttse",
+  "keywords": ["dsh-plugin", "deepseek-harness", "openjiuwen", "ttse", "agent-memory"],
+  "engines": { "node": ">=22.13", "dsh": "0.2.2-rc.5 || 0.2.3-alpha.3" },
+  "files": ["index.js", "bank.js", "evolution.js", "cordis.patch.yml", "NOTICE"],
+  "scripts": { "test": "node --test" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

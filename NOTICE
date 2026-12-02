@@ -1,0 +1,11 @@
+dsh-ttse
+
+This DeepSeek Harness adaptation is based on the TTSE architecture and code
+in openJiuwen Agent Core, licensed under the Apache License, Version 2.0.
+Copyright (c) Huawei Technologies Co., Ltd. 2026. All rights reserved.
+
+Upstream revision: 57ee93807ff7935baa817e626f63de723a8252fc
+https://github.com/openJiuwen-ai/agent-core/tree/57ee93807ff7935baa817e626f63de723a8252fc/openjiuwen/agent_evolving/ttse
+
+The Python lifecycle integration, retrieval, prompts and storage were adapted
+to JavaScript for DeepSeek Harness. See README.md for implementation details.
